@@ -4,6 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5546e8">
 <title>J&K Smart Meter Bill Calculator</title>
 
 <style>
@@ -11,7 +13,16 @@
   box-sizing: border-box;
 }
 
-body {
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log("SW error:", error));
+  });
+}
+</script>
+  
+  body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #eef2ff;
