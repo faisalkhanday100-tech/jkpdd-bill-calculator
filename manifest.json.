@@ -1,0 +1,18 @@
+{
+  "name": "J&K Smart Meter Bill Calculator",
+  "short_name": "JK Bill Calc",
+  "description": "Calculate your J&K electricity bill",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#5546e8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
