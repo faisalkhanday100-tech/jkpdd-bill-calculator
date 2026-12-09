@@ -1,28 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#5546e8">
+
 <title>J&K Smart Meter Bill Calculator</title>
+
+<meta name="theme-color" content="#5546e8">
+<meta name="description" content="Calculate your estimated J&K electricity bill using the revised tariff.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JK Bill Calc">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 
 <style>
 * {
   box-sizing: border-box;
 }
 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.log("SW error:", error));
-  });
-}
-</script>
-  
-  body {
+body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #eef2ff;
@@ -184,8 +182,8 @@ footer {
   color: #6b7280;
   font-size: 13px;
   padding: 35px 20px;
+  line-height: 1.8;
 }
-
 </style>
 </head>
 
@@ -194,11 +192,15 @@ footer {
 <header>
   <div class="badge">UPDATED TARIFF • 1 SEPTEMBER</div>
 
-  <h1>Estimate Your Monthly <span>Electricity Bill</span> Instantly.</h1>
+  <h1>
+    Estimate Your Monthly
+    <span>Electricity Bill</span> Instantly.
+  </h1>
 
   <p>
     Smart meter bill estimator for Jammu & Kashmir.
-    Calculate your estimated electricity charges using the revised tariff.
+    Calculate your estimated electricity charges
+    using the revised tariff.
   </p>
 </header>
 
@@ -219,7 +221,9 @@ footer {
       <option value="domestic">Domestic</option>
     </select>
 
-    <button onclick="calculateBill()">Calculate My Bill</button>
+    <button onclick="calculateBill()">
+      Calculate My Bill
+    </button>
 
     <div class="result" id="result">
 
@@ -254,16 +258,17 @@ footer {
       <p id="breakdown"></p>
 
       <div class="note">
-        This is an estimated calculation based on the entered
-        consumption and sanctioned load. Actual bills may include
-        additional taxes, adjustments, arrears or other charges.
+        This is an estimated calculation based on the
+        entered consumption and sanctioned load.
+        Actual bills may include additional taxes,
+        adjustments, arrears or other charges.
       </div>
 
     </div>
-
   </div>
 
   <div class="tariff">
+
     <h3>Current Tariff</h3>
 
     <div class="row">
@@ -285,18 +290,26 @@ footer {
       <span>Fixed demand charge</span>
       <strong>₹10/kW</strong>
     </div>
-  </div>
 
+  </div>
 </div>
 
 <footer>
-  J&K Smart Meter Bill Calculator<br>
+  J&K Smart Meter Bill Calculator
+  <br>
   Tariff reference: 1 September
+  <br><br>
+  Created & Developed by
+  <br>
+  <strong style="color:#5546e8;font-size:18px;">
+    Faisal Khanday
+  </strong>
 </footer>
 
 <script>
 
 // J&K REVISED TARIFF
+
 const TARIFF = {
   slab1: 2.45,
   slab2: 4.20,
@@ -313,8 +326,13 @@ function money(value) {
 
 function calculateBill() {
 
-  const units = parseFloat(document.getElementById("units").value);
-  const load = parseFloat(document.getElementById("load").value);
+  const units = parseFloat(
+    document.getElementById("units").value
+  );
+
+  const load = parseFloat(
+    document.getElementById("load").value
+  );
 
   if (
     document.getElementById("units").value === "" ||
@@ -373,23 +391,23 @@ function calculateBill() {
     "Energy charges: " + money(energy) +
     " | Fixed charges: " + money(fixed);
 
-  document.getElementById("result").style.display = "block";
+  document.getElementById("result").style.display =
+    "block";
+}
 
+// PWA SERVICE WORKER REGISTRATION
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .catch(error => {
+        console.log("Service Worker error:", error);
+      });
+  });
 }
 
 </script>
 
 </body>
 </html>
-
-
-<footer>
-  J&K Smart Meter Bill Calculator<br>
-  Tariff reference: 1 September<br><br>
-
-  Created & Developed by<br>
-  <strong style="color:#5546e8;font-size:18px;">
-    Faisal Khanday
-  </strong>
-</footer>
-
