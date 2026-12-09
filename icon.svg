@@ -1,0 +1,6 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#5546e8"/>
+  <path d="M285 55L130 280h110l-25 177 167-250H270z" fill="#fff"/>
+  <text x="256" y="475" font-size="38" text-anchor="middle" fill="#fff" font-family="Arial">JK BILL</text>
+</svg>
